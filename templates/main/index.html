@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title  %} Welcome {% endblock %}
+{% block content %}
+<div class="tag">
+    <h2>Media Downloader</h2>
+</div>
+<div class="wrap" id="download">
+    <h3>Download Section</h3>
+    <div class="form">
+        <form action="" method="post">
+            {% csrf_token %}
+            <div>
+                <label for="url">Download Link</label>
+                <input type="url" name="url" id="" placeholder="Paste the video link here">
+            </div>
+            <button type="submit">Get Video</button>
+        </form>
+        <hr>
+        <h3>Video Information & Download Links</h3>
+        <img class="thumbnail" src="{{thumbnail}}" alt="">
+        <h4>{{title}}</h4>
+        <h3>Download Links</h3>
+        <div class="links">
+            {% for format in formats %}
+                <a href="{{format.url}}" target="_blank" download><button class="btn">{{format.format_note}}</button></a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<div class="wrap">
+    <h3>I don't have much to say now</h3>
+    <p>Is it Adless or Ad-less? Anyway here you can download videos from almost any site. I mentioned almost because I only tested on the sites I could think of, don't be judgy.</p>
+    <!-- <p>Instead of ads we can keep the site running through donations, send your donations to ...</p> -->
+</div>
+<div class="wrap">
+    <h3>What is this?</h3>
+    <p>This is a simple program to help users get media in form of video from other sources to their phones :D</p>
+    <p>A user can use it to download youtube videos, tiktok videos with no watermark, Instagram, Facebook, you name it</p>
+</div>
+<div class="wrap">
+    <h3>How to use it?</h3>
+    <p>Copy the link of the video from the site you want</p>
+    <p>Open this site</p>
+    <p>Scroll and find the "Downloader Section" or <a href="#download">Click Here</a> :D</p>
+    <p>Paste the link on the part that says "Do It Here"</p>
+    <p>Click <b style="color: var(--color);">"Get Video"</b></p>
+    <p>Tadaa!</p>
+</div>
+<div class="wrap">
+    <h3>Feedback</h3>
+    <p>This section is for response and error reporting</p>
+    <p>If something goes wrong don't be shy, tell me</p>
+    <a href="tel:+254740286014">+254740286014</a>
+    <p>Awaiting feedbacks though</p>
+</div>
+{% endblock %}
